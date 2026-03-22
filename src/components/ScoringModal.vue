@@ -43,27 +43,30 @@ const closeModal = () => {
                 <div
                     v-for="(player, index) in gameStore.state.players"
                     :key="player.id"
-                    class="player-row"
+                    class="player-card-row"
                 >
                     <button
-                        class="zone minus"
+                        class="action-zone minus-btn"
                         @click="handleAward(index, false)"
                     >
                         <span class="symbol">{{
-                            isCorrection ? '↺' : '−'
+                            isCorrection ? '↺' : '✕'
                         }}</span>
                     </button>
 
-                    <div class="player-info">
+                    <div class="player-info-center">
                         <span class="name">{{ player.name }}</span>
                         <span class="current-total">{{
                             player.totalScore
                         }}</span>
                     </div>
 
-                    <button class="zone plus" @click="handleAward(index, true)">
+                    <button
+                        class="action-zone plus-btn"
+                        @click="handleAward(index, true)"
+                    >
                         <span class="symbol">{{
-                            isCorrection ? '↺' : '+'
+                            isCorrection ? '↺' : '✓'
                         }}</span>
                     </button>
                 </div>
@@ -143,73 +146,72 @@ const closeModal = () => {
     padding: 0 1rem;
 }
 
-.player-row {
-    background: #1e1e1e;
+.player-card-row {
     display: flex;
-    height: 8rem;
-    margin-bottom: 1rem;
-    box-sizing: border-box;
-    padding: 1rem;
-    border-radius: 4rem;
+    align-items: center;
+    gap: 12px;
+    height: 100px;
+    margin-bottom: 16px;
+    padding: 0 8px;
 }
 
-.zone {
+.action-zone {
+    flex: 1;
+    height: 100%;
     border: none;
+    border-radius: 20px;
     display: flex;
     align-items: center;
     justify-content: center;
-    border-radius: 12px;
     cursor: pointer;
-    width: 60px;
-    height: 60px;
-    border-radius: 10rem;
     transition:
         transform 0.1s,
-        background-color 0.2s;
+        filter 0.2s;
+}
+
+.minus-btn {
+    background-color: #ef4444;
+}
+
+.plus-btn {
+    background-color: #22c55e;
+}
+
+.minus-btn:active,
+.plus-btn:active {
+    transform: scale(0.95);
+    filter: brightness(0.8);
+}
+
+.player-info-center {
+    flex: 1.2;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    justify-content: center;
+    min-width: 100px;
 }
 
 .symbol {
-    font-size: 2.5rem;
+    font-size: 2.2rem;
+    font-weight: 900;
     color: white;
-    pointer-events: none;
-}
-
-.minus {
-    background-color: #b91c1c;
-}
-
-.plus {
-    background-color: #00a651;
-}
-
-.minus:active {
-    background-color: #7f1d1d;
-    transform: scale(0.96);
-}
-.plus:active {
-    background-color: #008541;
-    transform: scale(0.96);
-}
-
-.player-info {
-    flex: 2.5;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
 }
 
 .name {
     font-weight: 800;
     font-size: 1.6rem;
-    text-transform: uppercase;
     color: #fff;
+    text-transform: uppercase;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 .current-total {
-    font-size: 1.1rem;
-    color: #666;
-    font-family: monospace;
+    font-size: 1.4rem;
+    color: #888;
+    font-weight: bold;
 }
 
 .correction-mode-active {
